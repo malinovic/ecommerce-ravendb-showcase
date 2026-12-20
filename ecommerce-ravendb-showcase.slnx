@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/Projektmappenelemente/">
+    <File Path=".dockerignore" />
+    <File Path="docker-compose.yml" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="ERS.Api/ERS.Api.csproj" Id="6fd1cc0f-3f0b-4b24-a1f2-b8fad9c56946" />
   <Project Path="ERS.Web/ERS.Web.esproj">
     <Build />
