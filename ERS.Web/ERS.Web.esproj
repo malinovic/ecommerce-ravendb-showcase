@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7784132">
+  <PropertyGroup>
+    <StartupCommand>pnpm start</StartupCommand>
+    <BuildCommand>pnpm run build</BuildCommand>
+    <JavaScriptTestFramework>Vitest</JavaScriptTestFramework>
+    <!-- Allows the build (or compile) script located on package.json to run on Build -->
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <!-- Disable default npm install since this project uses pnpm -->
+    <ShouldRunNpmInstall>false</ShouldRunNpmInstall>
+    <!-- Folder where production build objects will be placed -->
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\ers-web\browser\</BuildOutputFolder>
+  </PropertyGroup>
+  <Target Name="PnpmInstall" BeforeTargets="BeforeRestore;Build" Condition="!Exists('$(MSBuildProjectDirectory)\node_modules')">
+    <Exec Command="pnpm install" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+</Project>

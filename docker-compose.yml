@@ -1,0 +1,44 @@
+services:
+  ravendb:
+    image: ravendb/ravendb:latest
+    ports:
+      - "8080:8080"
+      - "38888:38888"
+    environment:
+      - RAVEN_License_Eula_Accepted=true
+      - RAVEN_Setup_Mode=None
+      - RAVEN_Security_UnsecuredAccessAllowed=PrivateNetwork
+      - RAVEN_ServerUrl=http://0.0.0.0:8080
+      - RAVEN_ServerUrl_Tcp=tcp://0.0.0.0:38888
+    volumes:
+      - ravendb-data:/var/lib/ravendb/data
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: ERS.Api/Dockerfile
+    ports:
+      - "5198:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - RavenSettings__Urls__0=http://ravendb:8080
+      - RavenSettings__DatabaseName=EcommerceShowcase
+    depends_on:
+      ravendb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./ERS.Web
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  ravendb-data:
